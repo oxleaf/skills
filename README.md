@@ -8,6 +8,28 @@ reads `.agents/skills`.
 | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
 | [`git-conventions`](skills/git-conventions/SKILL.md) | Branches, Conventional Commits, pull requests, review replies and changelogs |
 
+## The standard set
+
+Every Oxleaf repository has the same agent setup: `AGENTS.md`, a `CLAUDE.md` that holds only
+`@AGENTS.md`, the skills in `.agents/skills/` and one link per skill in `.claude/skills/`. Which skills
+a repository installs depends on what it is:
+
+| Repository                    | Skills                  | Source                                                         |
+| ----------------------------- | ----------------------- | -------------------------------------------------------------- |
+| Every Oxleaf repository       | `git-conventions`       | `oxleaf/skills`                                                |
+| A repository with Rust code   | `rust-best-practices`   | `apollographql/skills`                                         |
+| A Laravel Rust app or package | the Laravel Rust skills | `laravel/rust` at the tag of the `laravel-rust` version in use |
+
+```sh
+npx skills add oxleaf/skills -p -s git-conventions -a claude-code -a codex -y --no-telemetry
+npx skills add apollographql/skills -p -s rust-best-practices -a claude-code -a codex -y --no-telemetry
+npx skills add laravel/rust#v0.3.0 -p -s '*' -a claude-code -a codex -y --no-telemetry
+```
+
+A Vue site leaves out `inertia-frontend`, which is written for React pages. Where
+`rust-best-practices` differs from the Laravel Rust skills, those win. On a bump of `laravel-rust`,
+run the last line again with the new tag; `npx skills update` updates the other two.
+
 ## Use them in a repository
 
 The Oxleaf repositories already include these skills. To add them to another repository:
