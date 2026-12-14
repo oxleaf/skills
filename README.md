@@ -1,4 +1,25 @@
-# Oxleaf skills
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oxleaf/cms/main/docs/brand/oxleaf-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/oxleaf/cms/main/docs/brand/oxleaf-logo.svg" alt="Oxleaf" width="260">
+  </picture>
+</p>
+
+<h3 align="center">Agent skills for every Oxleaf repository.</h3>
+
+<p align="center">
+  <a href="https://oxleaf.dev">Website</a> ·
+  <a href="https://github.com/oxleaf/cms">Oxleaf CMS</a> ·
+  <a href="https://github.com/oxleaf/.github/blob/main/CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/oxleaf/skills/issues/new/choose">Report an issue</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/oxleaf/skills/actions/workflows/ci.yml"><img src="https://github.com/oxleaf/skills/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4A2416" alt="MIT license"></a>
+</p>
+
+## About Oxleaf skills
 
 Agent skills shared by the [Oxleaf](https://github.com/oxleaf/cms) repositories, so every
 contributor's agent works the same way, whether it is Claude Code, Codex or another agent that
