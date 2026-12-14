@@ -1,0 +1,40 @@
+# The checks of every pull request and every push to main. The workflow gets no secrets and a
+# read-only token, and every action is pinned to a commit.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  skills:
+    name: Skills
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # skills-ref is the reference validator of the Agent Skills specification.
+      - run: pipx install skills-ref==0.1.1
+      - name: Validate every SKILL.md
+        run: |
+          status=0
+          for skill in skills/*/; do
+            agentskills validate "$skill" || status=1
+          done
+          exit "$status"

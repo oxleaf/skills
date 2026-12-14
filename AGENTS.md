@@ -10,3 +10,12 @@ format: YAML front matter with `name` (the folder's name) and `description`, the
   document.
 - Follow `skills/git-conventions/SKILL.md` for branches, commits and pull requests.
 - Write in English.
+
+## Checks
+
+CI validates every skill with `skills-ref`, the reference validator of the specification. Run it
+before you push:
+
+```sh
+uvx --from skills-ref==0.1.1 agentskills validate skills/<name>
+```
