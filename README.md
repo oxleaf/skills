@@ -44,7 +44,7 @@ a repository installs depends on what it is:
 ```sh
 npx skills add oxleaf/skills -p -s git-conventions -a claude-code -a codex -y --no-telemetry
 npx skills add apollographql/skills -p -s rust-best-practices -a claude-code -a codex -y --no-telemetry
-npx skills add laravel/rust#v0.3.0 -p -s '*' -a claude-code -a codex -y --no-telemetry
+npx skills add laravel/rust#v0.4.0 -p -s '*' -a claude-code -a codex -y --no-telemetry
 ```
 
 A Vue site leaves out `inertia-frontend`, which is written for React pages. Where
